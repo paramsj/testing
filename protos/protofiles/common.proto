@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package common;
+
+message Position {
+    uint32 position_x = 1;
+    uint32 position_y = 2;
+}
+
+message EmptyMessage {}

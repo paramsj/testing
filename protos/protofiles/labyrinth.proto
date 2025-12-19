@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package labyrinth;
+
+// Import the common definitions
+import "protofiles/common.proto";
+
+message LabyrinthInfoResponse {
+    uint32 width = 1;
+    uint32 height = 2;
+}
+
+message BombardaRequest {
+    common.Position target_position = 1;
+}
+
+message RevelioRequest {
+    common.Position target_position = 1;
+    string tile_type = 2;  // 'C' for Coin/Treasure, 'W' for Wall
+}
+
+service LabyrinthService {
+    // Get dimensions
+    rpc GetLabyrinthInfo (common.EmptyMessage) returns (LabyrinthInfoResponse);
+    
+    // Server Streaming: Returns a stream of positions revealed by the spell
+    rpc Revelio (RevelioRequest) returns (stream common.Position);
+    
+    // Client Streaming: Accepts a stream of targets to destroy
+    rpc Bombarda (stream BombardaRequest) returns (common.EmptyMessage);
+}
